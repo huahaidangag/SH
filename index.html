@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sổ thu chi hằng tháng</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#e8f1ff;--card:#fff;--ink:#14233b;--mut:#5a6d8a;--line:#a9bddc;--acc:#2563eb;--hi:#dbeafe;--in:#059669;--out:#e11d48;--sun:#e11d48;--zebra:#f2f7ff;--ok:#dcf7e8;--th:#2563eb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1526;--card:#15203a;--ink:#e8efff;--mut:#9db0d0;--line:#3a5080;--acc:#6aa6ff;--hi:#1d3766;--in:#34d399;--out:#fb7185;--sun:#fb7185;--zebra:#192646;--ok:#12372c;--th:#2b4fa8}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1526;--card:#15203a;--ink:#e8efff;--mut:#9db0d0;--line:#3a5080;--acc:#6aa6ff;--hi:#1d3766;--in:#34d399;--out:#fb7185;--sun:#fb7185;--zebra:#192646;--ok:#12372c;--th:#2b4fa8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+.wrap{max-width:1100px;margin:0 auto;padding:12px 10px 40px}
+.hero{background:linear-gradient(135deg,#2563eb,#7c3aed 70%,#db2777);color:#fff;border-radius:20px;padding:16px;margin-bottom:10px;box-shadow:0 6px 18px rgba(37,99,235,.28)}
+h1{font-size:22px;margin:0;letter-spacing:-.3px}
+.sub{margin:3px 0 0;font-size:12.5px;opacity:.9}
+.mnav{display:flex;gap:8px;align-items:center;margin-top:12px}
+.mnav .btn{width:48px;height:46px;padding:0;font-size:24px;line-height:1;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:14px}
+#mp{flex:1;min-width:0;height:46px;border:0;border-radius:14px;background:#fff;color:#14233b;color-scheme:light;font-size:17px;font-weight:700;text-align:center}
+button,input{font:inherit;color:inherit}
+.btn{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:44px}
+.btn:active{background:var(--hi)}
+.btn.pri{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border:0;font-weight:700}
+.bar{margin-bottom:10px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 0 8px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg)}
+.tab{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:11px 8px;cursor:pointer;color:var(--mut);font-weight:700;font-size:15px}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+.k{background:var(--card);border:1.5px solid var(--line);border-left:6px solid var(--acc);border-radius:14px;padding:8px 12px;min-width:0}
+.k span{display:block;font-size:12px;color:var(--mut);line-height:1.25;min-height:30px}
+.k b,.k input{font-size:19px;font-weight:700;width:100%;display:block;min-width:0}
+.k input{border:1.5px solid var(--line);border-radius:10px;background:var(--zebra);padding:6px 8px;outline:0;height:42px}
+.k input:focus{border-color:var(--acc);background:var(--card)}
+.k.in{border-left-color:var(--in)}.k.in b{color:var(--in)}
+.k.out{border-left-color:var(--out)}.k.out b{color:var(--out)}
+.k.hl{background:var(--hi);border-color:var(--acc);border-left-color:#7c3aed}
+.neg{color:var(--out)!important}
+.unit{display:inline-block;font-size:12px;color:#fff;background:#7c3aed;border-radius:20px;padding:3px 12px;margin:0 0 8px;font-weight:600}
+.tplbox{background:var(--card);border:2px dashed var(--acc);border-radius:14px;padding:10px;margin-bottom:10px}
+.tplbox>label{font-size:12.5px;font-weight:600;display:block;margin-bottom:6px}
+.tplbox .row{display:flex;gap:6px;flex-wrap:wrap;align-items:end}
+.tplbox .row label{font-size:11px;color:var(--mut);display:block}
+.tplbox input{width:62px;height:42px;font-size:16px;border:1.5px solid var(--line);background:var(--zebra);border-radius:10px;padding:5px;text-align:right}
+.tw{overflow:auto;-webkit-overflow-scrolling:touch;border:2px solid var(--line);border-radius:14px;background:var(--card);max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px);min-height:300px}
+table{border-collapse:separate;border-spacing:0;width:100%}
+th{font-size:12.5px;color:#fff;font-weight:700;padding:10px 6px;text-align:right;background:var(--th);position:sticky;top:0;z-index:3;white-space:nowrap;border-right:1px solid rgba(255,255,255,.35)}
+td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:0;text-align:right;white-space:nowrap;background:var(--card)}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:has(input[type=checkbox]:checked) td{background:var(--ok)}
+td input[type=text],td input:not([type]){width:100%;min-width:64px;height:44px;border:0;background:transparent;text-align:right;padding:0 8px;outline:0;font-size:16px}
+td input:focus{outline:2.5px solid var(--acc);outline-offset:-2.5px;background:var(--card);position:relative}
+.t-ns td:nth-child(3) input,.t-ns td:nth-child(4) input{min-width:108px}
+.t-sh td input{min-width:60px}
+td.txt input{text-align:left;min-width:150px}
+th.txt{text-align:left}
+.chk,.day{position:sticky;z-index:1;text-align:left!important}
+th:nth-child(1),th:nth-child(2){position:sticky;z-index:4;text-align:left}
+th:nth-child(1),.chk{left:0;width:44px;min-width:44px;text-align:center!important}
+th:nth-child(2),.day{left:44px;min-width:72px;padding:0 8px!important;border-right:2px solid var(--line)}
+.day b{font-size:16px}.day small{color:var(--mut);font-size:11.5px}
+.day.sun b,.day.sun small{color:var(--sun)}
+.day.today{box-shadow:inset 4px 0 #f59e0b}
+.cal{font-weight:700;padding:0 10px!important;color:var(--acc)}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--in);vertical-align:middle;margin:0}
+tr:has(input[type=checkbox]:checked) .day b{color:var(--in)}
+#msg{font-size:13px;color:var(--acc);font-weight:600;min-height:18px;margin:8px 2px}
+.foot{font-size:12px;color:var(--mut);margin-top:10px}
+@media(max-width:480px){.wrap{padding:8px 6px 32px}.hero{padding:14px;border-radius:18px}h1{font-size:20px}.k b,.k input{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero"><h1>📒 Sổ thu chi hằng tháng</h1>
+  <p class="sub">Nhập từng ngày, số dư và tổng tự tính. Ô nhập được cả phép tính, vd 334000+110000-150000.</p>
+  <div class="mnav"><button class="btn" id="prev" aria-label="Tháng trước">‹</button><input type="month" id="mp"><button class="btn" id="next" aria-label="Tháng sau">›</button></div></div>
+  <div class="tabs">
+    <button class="tab" data-t="ns">Ngân sách</button>
+    <button class="tab" data-t="sh">Sinh hoạt</button>
+  </div>
+  <div id="app"></div>
+  <div id="msg"></div>
+  <p class="foot">Tích ô ✓ ở đầu dòng khi khoản đó đã thực nhận / thực chi. Dữ liệu lưu tự động trên trình duyệt này (và theo tài khoản nếu được cấp quyền).</p>
+</div>
+<script>
+const SEED={"ns":{"d":{"1":{"t":"14090201","c":"","n":"","x":1},"2":{"t":"","c":"","n":"","x":1},"3":{"t":"","c":"39000","n":"","x":1},"4":{"t":"","c":"170000","n":"ứng công tác phí","x":1},"5":{"t":"","c":"530000","n":"sinh hoạt","x":1},"6":{"t":"","c":"334000+110000-150000","n":"nhậu","x":1},"7":{"t":"","c":"","n":"","x":1},"8":{"t":"","c":"","n":"","x":1},"9":{"t":"","c":"","n":"","x":1},"10":{"t":"","c":"70000","n":"Điện thoại","x":1},"11":{"t":"","c":"289000","n":"ung ctac phi","x":1},"12":{"t":"200000","c":"","n":"","x":1},"15":{"t":"4500000","c":"5000000","n":"mẹ","x":1},"16":{"t":"300000","c":"","n":"","x":1},"20":{"t":"","c":"81000","n":"nước","x":0},"25":{"t":"790000+1290000+870000+2200000","c":"","n":"","x":0},"29":{"t":"500000","c":"175000","n":"","x":0},"30":{"t":"4500000","c":"30*73000-175000-70000","n":"","x":0},"31":{"t":"300000","c":"","n":"","x":0}},"tm":"500000+1300000+500000"},"sh":{"d":{"1":{"C":"","D":"5","E":"15","F":"17","G":"6","H":"3","I":"","l":"","m":"920","x":1},"2":{"C":"","D":"5","E":"15","F":"17","G":"6","H":"3","I":"","l":"","m":"220","x":1},"3":{"C":"2","D":"5","E":"15","F":"17","G":"6","H":"3","I":"","l":"","m":"","x":1},"4":{"C":"15","D":"5","E":"15","F":"17","G":"6","H":"3","I":"","l":"","m":"70","x":1},"5":{"C":"","D":"5","E":"15","F":"17","G":"6","H":"3","I":"","l":"","m":"130","x":1},"6":{"C":"","D":"","E":"15","F":"17","G":"6","H":"3","I":"10","l":"20","m":"390","x":1},"7":{"C":"","D":"5","E":"15","F":"17","G":"6","H":"3","I":"22","l":"15","m":"220","x":1},"8":{"C":"","D":"","E":"10","F":"17","G":"6","H":"3","I":"10","l":"14","m":"150","x":1},"9":{"C":"","D":"","E":"15","F":"34","G":"6","H":"3","I":"","l":"","m":"30","x":1},"10":{"C":"","D":"5","E":"12","F":"34","G":"6","H":"3","I":"10","l":"12","m":"50","x":1},"11":{"C":"","D":"","E":"15","F":"17","G":"6","H":"3","I":"","l":"44","m":"150","x":1},"12":{"C":"","D":"","E":"15","F":"17","G":"6","H":"3","I":"20","l":"52","m":"280","x":1},"13":{"C":"","D":"","E":"15","F":"17","G":"6","H":"3","I":"18","l":"20","m":"310","x":1},"14":{"C":"","D":"","E":"10","F":"17","G":"6","H":"3","I":"17","l":"50","m":"70","x":1},"15":{"C":"","D":"5","E":"15","F":"34","G":"6","H":"3","I":"","l":"20","m":"","x":1},"16":{"C":"","D":"5","E":"","F":"34","G":"6","H":"3","I":"50","l":"102","m":"","x":1},"17":{"C":"25","D":"10","E":"","F":"34","G":"6","H":"3","I":"","l":"80","m":"120","x":1},"18":{"C":"","D":"","E":"","F":"34","G":"6","H":"3","I":"","l":"","m":"","x":0},"19":{"C":"","D":"","E":"","F":"17","G":"6","H":"3","I":"","l":"","m":"","x":0},"20":{"C":"","D":"","E":"","F":"17","G":"6","H":"3","I":"","l":"","m":"","x":0},"21":{"C":"","D":"","E":"","F":"17","G":"6","H":"3","I":"","l":"","m":"","x":0},"22":{"C":"","D":"","E":"","F":"17","G":"6","H":"3","I":"","l":"","m":"","x":0},"23":{"C":"","D":"","E":"","F":"17","G":"6","H":"3","I":"","l":"","m":"","x":0},"24":{"C":"","D":"","E":"","F":"17","G":"6","H":"1","I":"","l":"","m":"","x":0},"25":{"C":"","D":"","E":"","F":"","G":"6","H":"","I":"","l":"","m":"","x":0},"26":{"C":"","D":"","E":"","F":"","G":"6","H":"","I":"","l":"","m":"","x":0},"27":{"C":"","D":"","E":"","F":"","G":"6","H":"","I":"","l":"","m":"","x":0},"28":{"C":"","D":"","E":"","F":"","G":"6","H":"","I":"","l":"","m":"","x":0},"29":{"C":"","D":"","E":"","F":"","G":"7","H":"","I":"","l":"","m":"","x":0}},"nap":"1613+50+600","lim":73,"ct":"170+89+200","tpl":{}}};
+const KEY='sothuchi_v1',KS='CDEFGHI',KL=['Ăn sáng','Cf sáng','Cafe tối','Thuốc','Xăng','ĐT','Khác'],WD=['CN','T2','T3','T4','T5','T6','T7'];
+let S={m:'2026-07',tab:'ns',ts:0,tpl:{},data:{'2026-07':SEED}};
+try{const r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const f=n=>Math.round(n).toLocaleString('vi-VN');
+const num=s=>{s=String(s==null?'':s).replace(/[\s.,]/g,'').replace(/\b0+(?=\d)/g,'');if(!s||!/^[0-9+\-*/()]+$/.test(s))return 0;try{const v=Function('"use strict";return ('+s+')')();return isFinite(v)?v:0}catch(e){return 0}};
+const dim=m=>{const[y,mo]=m.split('-').map(Number);return new Date(y,mo,0).getDate()};
+const M=(m=S.m)=>S.data[m]||(S.data[m]={ns:{d:{},tm:''},sh:{d:{},nap:'',lim:'73',ct:''}});
+const prevM=(m,k=-1)=>{const[y,mo]=m.split('-').map(Number),d=new Date(y,mo-1+k,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+
+function nsCalc(m){const o=M(m).ns,n=dim(m);let T=0,C=0,dt=0,dc=0,b=0;const rows=[];
+for(let i=1;i<=n;i++){const r=o.d[i]||{},t=num(r.t),c=num(r.c);T+=t;C+=c;b+=t-c;if(r.x){dt+=t;dc+=c}rows.push(b)}
+const tm=num(o.tm);return{T,C,dt,dc,left:dt-dc,tm,acc:dt-dc-tm,rows,end:b}}
+function shCalc(m){const o=M(m).sh,n=dim(m),lim=num(o.lim);let tot=0,du=0,cct=0,pct=0;const rows=[];
+for(let i=1;i<=n;i++){const r=o.d[i]||{},j=[...KS].reduce((a,k)=>a+num(r[k]),0);tot+=j;const h=r.x?lim-j:0;du+=h;cct+=num(r.l);pct+=num(r.m);rows.push({j,h,x:r.x})}
+const nap=num(o.nap),hm=n*lim,ct=num(o.ct);
+return{rows,tot,du,cct,pct,nap,hm,can:hm-nap,real:nap-tot,ct,duct:ct-cct}}
+
+const inp=(d,k,v)=>`<input data-d="${d}" data-k="${k}" value="${esc(v)}" inputmode="tel" autocomplete="off">`;
+const dayCell=(i,y,mo)=>{const w=new Date(y,mo-1,i).getDay(),t=new Date(),td=t.getFullYear()==y&&t.getMonth()==mo-1&&t.getDate()==i;
+return `<td class="day${w==0?' sun':''}${td?' today':''}"><b>${i}</b> <small>${WD[w]}</small></td>`};
+const chk=(i,r)=>`<td class="chk"><input type="checkbox" data-d="${i}" data-k="x" ${r.x?'checked':''}></td>`;
+const card=(l,id,cls='')=>`<div class="k ${cls}"><span>${l}</span><b id="s_${id}">0</b></div>`;
+const gin=(l,g,v)=>`<div class="k"><span>${l}</span><input data-g="${g}" value="${esc(v)}" inputmode="tel" autocomplete="off"></div>`;
+
+function render(){
+  const m=S.m,[y,mo]=m.split('-').map(Number),n=dim(m),o=M()[S.tab];
+  $('#mp').value=m;$('#app').className='t-'+S.tab;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t==S.tab));
+  let h='';
+  if(S.tab=='ns'){
+    h+=`<div class="grid">${card('Tổng thu dự kiến','T','in')}${card('Tổng chi dự kiến','C','out')}${card('Đã thu (✓)','DT','in')}${card('Đã chi (✓)','DC','out')}${card('Còn lại = đã thu − đã chi','L','hl')}${gin('Tiền mặt (TM)','tm',o.tm)}${card('Trong tài khoản','A','hl')}<div class="k"><span>Số dư cuối tháng</span><b id="s_E">0</b></div></div>
+    <div class="bar"><button class="btn pri" id="carry">Lấy số dư cuối tháng trước làm thu ngày 1</button></div>
+    <div class="tw"><table><thead><tr><th>✓</th><th>Ngày</th><th>Thu</th><th>Chi</th><th class="txt">Ghi chú</th><th>Số dư</th></tr></thead><tbody>`;
+    for(let i=1;i<=n;i++){const r=o.d[i]||{};h+=`<tr>${chk(i,r)}${dayCell(i,y,mo)}<td>${inp(i,'t',r.t)}</td><td>${inp(i,'c',r.c)}</td><td class="txt"><input data-d="${i}" data-k="n" value="${esc(r.n)}" autocomplete="off"></td><td class="cal" id="b${i}"></td></tr>`}
+  }else{
+    h+=`<p class="unit">Đơn vị: nghìn đồng</p><div class="grid">${gin('Hạn mức mỗi ngày','lim',o.lim)}${card('Hạn mức cả tháng','HM')}${gin('Đã nạp (cộng được: 1613+50)','nap',o.nap)}${card('Cần nạp thêm','CN','hl')}${card('Tổng chi sinh hoạt','TC')}${card('Tiền thực còn lại','RM','hl')}${card('Dư theo ngày (✓)','DU')}${card('Phí công tác','PCT')}${gin('Thu công tác','ct',o.ct)}${card('Chi công tác','CCT','out')}${card('Dư công tác','DCT','hl')}</div>
+    <div class="tplbox"><label>Mẫu một ngày — điền nhanh vào các ngày còn trống</label><div class="row">${[...KS].map((k,i)=>`<div><label>${KL[i]}</label><input data-p="${k}" value="${esc(S.tpl[k])}" inputmode="tel"></div>`).join('')}<button class="btn pri" id="fill">Điền ngày trống</button></div></div>
+    <div class="tw"><table><thead><tr><th>✓</th><th>Ngày</th>${KL.map(l=>`<th>${l}</th>`).join('')}<th>Tổng</th><th>Còn/ngày</th><th>Chi CT</th><th>Phí CT</th></tr></thead><tbody>`;
+    for(let i=1;i<=n;i++){const r=o.d[i]||{};h+=`<tr>${chk(i,r)}${dayCell(i,y,mo)}${[...KS].map(k=>`<td>${inp(i,k,r[k])}</td>`).join('')}<td class="cal" id="j${i}"></td><td class="cal" id="h${i}"></td><td>${inp(i,'l',r.l)}</td><td>${inp(i,'m',r.m)}</td></tr>`}
+  }
+  $('#app').innerHTML=h+'</tbody></table></div>';
+  upd();
+}
+const put=o=>{for(const k in o){const e=$('#s_'+k);if(e){e.textContent=f(o[k]);e.classList.toggle('neg',o[k]<0)}}};
+function upd(){
+  if(S.tab=='ns'){const c=nsCalc(S.m);put({T:c.T,C:c.C,DT:c.dt,DC:c.dc,L:c.left,A:c.acc,E:c.end});
+    c.rows.forEach((b,i)=>{const e=$('#b'+(i+1));if(e){e.textContent=f(b);e.classList.toggle('neg',b<0)}})}
+  else{const c=shCalc(S.m);put({HM:c.hm,CN:c.can,TC:c.tot,RM:c.real,DU:c.du,PCT:c.pct,CCT:c.cct,DCT:c.duct});
+    c.rows.forEach((r,i)=>{const j=$('#j'+(i+1)),h=$('#h'+(i+1));if(j){j.textContent=r.j?f(r.j):'';h.textContent=r.x?f(r.h):'';h.classList.toggle('neg',r.h<0)}})}
+}
+let tm=0;
+function save(){S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(tm);tm=setTimeout(push,1500)}
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset,v=t.type=='checkbox'?+t.checked:t.value;
+  if(d.d){const o=M()[S.tab];(o.d[d.d]=o.d[d.d]||{})[d.k]=v}
+  else if(d.g)M()[S.tab][d.g]=v;
+  else if(d.p)S.tpl[d.p]=v;else return;
+  save();upd()});
+document.addEventListener('keydown',e=>{const d=e.target.dataset;if(e.key=='Enter'&&d&&d.k){const n=$(`[data-d="${+d.d+1}"][data-k="${d.k}"]`);if(n){e.preventDefault();n.focus();n.select&&n.select()}}});
+document.addEventListener('click',e=>{const t=e.target;
+  if(t.id=='fill'){const o=M().sh,n=dim(S.m);let c=0;for(let i=1;i<=n;i++){const r=o.d[i]=o.d[i]||{};if(![...KS].some(k=>r[k])){KS.split('').forEach(k=>r[k]=S.tpl[k]||'');c++}}save();render();$('#msg').textContent='Đã điền '+c+' ngày trống.'}
+  if(t.id=='carry'){const o=M().ns,r=o.d[1]=o.d[1]||{};if(num(r.t)){$('#msg').textContent='Ô Thu ngày 1 đã có số — xoá trước nếu muốn lấy lại.';return}
+    const e=nsCalc(prevM(S.m)).end;r.t=String(e);save();render();$('#msg').textContent='Đã lấy số dư cuối tháng trước: '+f(e)}
+  if(t.dataset.t){S.tab=t.dataset.t;save();render()}
+  if(t.id=='prev'||t.id=='next'){S.m=prevM(S.m,t.id=='prev'?-1:1);$('#msg').textContent='';save();render()}});
+$('#mp').addEventListener('change',e=>{if(e.target.value){S.m=e.target.value;$('#msg').textContent='';save();render()}});
+
+let dbDoc=null;
+function push(){if(dbDoc)dbDoc.set({json:JSON.stringify(S)}).catch(()=>{})}
+(async()=>{try{if(!window.claude||!claude.use)return;
+  const[db,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!u)return;
+  const id=await u.id();if(!id)return;dbDoc=db.doc('data/users/'+id+'/tracker');
+  const s=await dbDoc.get();
+  if(s.exists){const r=JSON.parse(s.data().json);if(r&&r.ts>S.ts&&!document.activeElement.dataset.k){S=r;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}}
+  else if(S.ts)push()}catch(e){}})();
+render();
+</script>
+</body>
+</html>
